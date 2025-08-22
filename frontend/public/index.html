@@ -94,6 +94,80 @@
             </div>
         </a>
         <script>
+            // Service Worker Registration
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js')
+                        .then((registration) => {
+                            console.log('SW registered: ', registration);
+                            
+                            // Request notification permission
+                            if ('Notification' in window && Notification.permission === 'default') {
+                                Notification.requestPermission();
+                            }
+                        })
+                        .catch((registrationError) => {
+                            console.log('SW registration failed: ', registrationError);
+                        });
+                });
+            }
+
+            // PWA Install Prompt
+            let deferredPrompt;
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                
+                // Show install banner after 3 seconds
+                setTimeout(() => {
+                    if (deferredPrompt) {
+                        const installBanner = document.createElement('div');
+                        installBanner.innerHTML = `
+                            <div style="
+                                position: fixed; 
+                                top: 20px; 
+                                left: 50%; 
+                                transform: translateX(-50%);
+                                background: rgba(255, 77, 77, 0.9);
+                                color: white;
+                                padding: 12px 20px;
+                                border-radius: 8px;
+                                font-family: 'Rajdhani', sans-serif;
+                                font-weight: 600;
+                                z-index: 10000;
+                                box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+                                cursor: pointer;
+                                backdrop-filter: blur(10px);
+                            ">
+                                📱 Install VIPMARS PWA for better experience
+                            </div>
+                        `;
+                        
+                        installBanner.addEventListener('click', () => {
+                            deferredPrompt.prompt();
+                            deferredPrompt.userChoice.then((choiceResult) => {
+                                if (choiceResult.outcome === 'accepted') {
+                                    console.log('User accepted the install prompt');
+                                }
+                                deferredPrompt = null;
+                                document.body.removeChild(installBanner);
+                            });
+                        });
+                        
+                        document.body.appendChild(installBanner);
+                        
+                        // Remove banner after 10 seconds
+                        setTimeout(() => {
+                            if (document.body.contains(installBanner)) {
+                                document.body.removeChild(installBanner);
+                            }
+                        }, 10000);
+                    }
+                }, 3000);
+            });
+        </script>
+        
+        <script>
             !(function (t, e) {
                 var o, n, p, r;
                 e.__SV ||
