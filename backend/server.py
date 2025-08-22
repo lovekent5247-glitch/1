@@ -72,6 +72,10 @@ def prepare_for_mongo(data):
 
 def parse_from_mongo(item):
     if isinstance(item, dict):
+        # Handle MongoDB ObjectId
+        if '_id' in item:
+            item['_id'] = str(item['_id'])
+        
         for key, value in item.items():
             if isinstance(value, str) and key.endswith('_at'):
                 try:
