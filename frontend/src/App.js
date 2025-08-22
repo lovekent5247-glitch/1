@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Switch } from './components/ui/switch';
 import { Slider } from './components/ui/slider';
 import { Badge } from './components/ui/badge';
-import { Settings, Globe, Zap, Bell, Wifi, WifiOff, RefreshCw, Planet, Rocket, Shield } from 'lucide-react';
+import { Settings, Globe, Zap, Bell, Wifi, WifiOff, RefreshCw, Globe2 as Planet, Rocket, Shield } from 'lucide-react';
 import { toast, Toaster } from 'sonner';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
