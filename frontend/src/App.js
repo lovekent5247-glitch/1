@@ -186,15 +186,18 @@ function App() {
   };
 
   const sendTestNotification = async () => {
-    if (!settings.notifications) return;
+    if (!settings.notifications) {
+      toast.error('Notifications are disabled');
+      return;
+    }
     
     try {
-      await axios.post(`${API}/notification/test`, {
+      const response = await axios.post(`${API}/notification/test`, {
         title: 'VIPMARS Alert',
         body: 'Test notification from Mars Control Center'
       });
       
-      // Show browser notification if supported
+      // Show browser notification if supported and permission granted
       if ('Notification' in window && Notification.permission === 'granted') {
         new Notification('VIPMARS Alert', {
           body: 'Test notification from Mars Control Center',
@@ -202,9 +205,11 @@ function App() {
         });
       }
       
-      toast.success('Test notification sent!');
+      toast.success('Test notification sent successfully!');
+      console.log('Notification sent:', response.data);
     } catch (error) {
       console.error('Failed to send notification:', error);
+      toast.error(`Failed to send notification: ${error.response?.data?.detail || error.message}`);
     }
   };
 
