@@ -247,7 +247,7 @@ function App() {
       <div className="control-header">
         <div className="header-left">
           <div className="logo-section">
-            <Planet className="logo-icon" size={32} />
+            <Globe2 className="logo-icon" size={32} />
             <h1 className="app-title">{t.title}</h1>
           </div>
           <Badge variant="outline" className="status-badge">
