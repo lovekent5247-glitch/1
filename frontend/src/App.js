@@ -287,6 +287,16 @@ function App() {
             {t.switchDomain}
           </Button>
           
+          {/* Test offline mode button for development */}
+          <Button 
+            onClick={() => setIsOnline(!isOnline)}
+            variant="outline"
+            className="offline-test-btn"
+            size="sm"
+          >
+            {isOnline ? <WifiOff size={14} /> : <Wifi size={14} />}
+          </Button>
+          
           <Dialog open={showSettings} onOpenChange={setShowSettings}>
             <DialogTrigger asChild>
               <Button variant="outline" className="settings-btn">
