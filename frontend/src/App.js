@@ -142,7 +142,15 @@ function App() {
   const saveSettings = async (newSettings) => {
     try {
       const userId = 'default-user'; 
-      const response = await axios.post(`${API}/settings/${userId}`, newSettings);
+      
+      // Filter out undefined/null values to prevent validation errors
+      const filteredSettings = Object.fromEntries(
+        Object.entries(newSettings).filter(([key, value]) => value !== undefined && value !== null)
+      );
+      
+      console.log('Saving settings:', filteredSettings);
+      
+      const response = await axios.post(`${API}/settings/${userId}`, filteredSettings);
       
       // Update local state immediately
       setSettings(prev => ({ ...prev, ...newSettings }));
