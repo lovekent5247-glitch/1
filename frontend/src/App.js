@@ -100,7 +100,14 @@ function App() {
   const [savedCredentials, setSavedCredentials] = useState(null);
   const [showSettings, setShowSettings] = useState(false);
 
-  const t = translations[settings.language] || translations.en;
+  // Update translations when language changes
+  useEffect(() => {
+    if (settings.language) {
+      // Force re-render by updating a local state
+      const t = translations[settings.language] || translations.en;
+      console.log('Language changed to:', settings.language, 'Translations:', t);
+    }
+  }, [settings.language]);
 
   // Load settings on app start
   useEffect(() => {
