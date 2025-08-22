@@ -133,11 +133,18 @@ function App() {
   const saveSettings = async (newSettings) => {
     try {
       const userId = 'default-user'; 
-      await axios.post(`${API}/settings/${userId}`, newSettings);
+      const response = await axios.post(`${API}/settings/${userId}`, newSettings);
+      
+      // Update local state immediately
       setSettings(prev => ({ ...prev, ...newSettings }));
+      
+      // Show success message
       toast.success(t.settingsSaved);
+      
+      console.log('Settings saved successfully:', response.data);
     } catch (error) {
       console.error('Failed to save settings:', error);
+      toast.error(`Failed to save settings: ${error.response?.data?.detail || error.message}`);
     }
   };
 
