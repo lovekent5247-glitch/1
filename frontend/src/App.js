@@ -104,10 +104,12 @@ function App() {
   useEffect(() => {
     if (settings.language) {
       // Force re-render by updating a local state
-      const t = translations[settings.language] || translations.en;
-      console.log('Language changed to:', settings.language, 'Translations:', t);
+      const newTranslations = translations[settings.language] || translations.en;
+      console.log('Language changed to:', settings.language, 'Translations:', newTranslations);
     }
   }, [settings.language]);
+
+  const t = translations[settings.language] || translations.en;
 
   // Load settings on app start
   useEffect(() => {
